@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List - Maria</title>
+
+  <!-- Tailwind install -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-900 text-white flex justify-center items-center min-h-screen">
+
+  <!-- kotak utama lebih besar -->
+  <section class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-lg overflow-hidden">
+    
+    <!-- Header -->
+    <header>
+      <h1 class="text-3xl font-bold text-center mb-6">My ToDo List</h1>
+    </header>
+
+    <!-- Input Section -->
+    <main>
+      <section class="todo-app mb-6">
+        <div class="flex items-center gap-3">
+          <input 
+            type="text" 
+            id="todo-input" 
+            placeholder="Add a todo..." 
+            class="flex-1 bg-gray-900 text-white placeholder-gray-400 px-4 py-3 rounded-md 
+                   focus:outline-none focus:ring-2 focus:ring-blue-600 transition"
+          >
+          <input 
+            type="date" 
+            id="date-input" 
+            class="bg-gray-900 text-white px-4 py-3 rounded-md 
+                   focus:outline-none focus:ring-2 focus:ring-blue-600 transition"
+          >
+          <button 
+            id="add-btn" 
+            onclick="addTask()" 
+            class="bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-md font-bold text-lg leading-none"
+          >+</button>
+        </div>
+      </section>
+
+      <!-- Filter & Delete -->
+      <section class="mb-5">
+        <div class="flex justify-between items-center">
+          <button 
+            id="filter-btn" 
+            onclick="cycleFilter()" 
+            class="bg-gray-700 hover:bg-gray-600 px-5 py-2 rounded-md focus:outline-none"
+          >
+            Filter: All
+          </button>
+
+          <button 
+            id="delete-all" 
+            onclick="deleteAllTasks()" 
+            class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md"
+          >
+            Delete All
+          </button>
+        </div>
+      </section>
+
+      <!-- Task Table -->
+      <section>
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-gray-600">
+              <th class="py-3">Task</th>
+              <th class="py-3">Date</th>
+              <th class="py-3">Status</th>
+              <th class="py-3">Action</th>
+            </tr>
+          </thead>
+          <tbody id="todo-list" class="text-gray-300">
+            <tr><td colspan="4" class="text-center py-4">No task found</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- External JS -->
+    <script src="js/script.js"></script>
+
+  </section>
+
+</body>
+</html>

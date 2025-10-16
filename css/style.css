@@ -1,0 +1,14 @@
+/* Efek hover lembut pada baris */
+#todo-list tr:hover {
+  background-color: #374151; /* gray-700 */
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Efek hover tombol */
+button {
+  transition: transform 0.15s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
